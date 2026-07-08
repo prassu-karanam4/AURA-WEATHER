@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Aura — Weather</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="phone">
+  <div id="bgLayer"><div id="bgGrad"></div><canvas id="fx"></canvas><div id="vignette"></div></div>
+  <div class="app">
+    <div id="toast" class="toast glass"></div>
+
+    <!-- HOME -->
+    <section id="screen-home" class="screen active">
+      <div class="topbar">
+        <div class="loc-pill"><span class="dot"></span><span id="locName">Locating…</span></div>
+        <div style="display:flex;gap:8px;">
+          <div class="icon-btn" onclick="go('search')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+          <div class="icon-btn" id="themeBtn" onclick="toggleManualTheme()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+        </div>
+      </div>
+
+      <div id="homeContent">
+        <div class="loading-wrap"><div class="spinner"></div><div style="font-size:13px;color:var(--paper-soft)">Fetching live sky data…</div></div>
+      </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section id="screen-search" class="screen">
+      <div class="topbar"><h2 class="screen-title" style="margin:0;">Search</h2><div class="icon-btn" onclick="go('home')">✕</div></div>
+      <div class="search-bar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="searchInput" placeholder="Search city — London, Tokyo, Hyderabad…" autocomplete="off"></div>
+      <div id="searchResults"></div>
+      <div class="sec-label">Recent</div>
+      <div id="searchHistory"></div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section id="screen-favorites" class="screen">
+      <div class="topbar"><h2 class="screen-title" style="margin:0;">Favorites</h2><div class="icon-btn" onclick="go('search')">＋</div></div>
+      <div id="favList"></div>
+    </section>
+
+    <!-- DETAILS -->
+    <section id="screen-details" class="screen">
+      <h2 class="screen-title">Weather details</h2>
+      <div id="detailsContent"></div>
+    </section>
+
+    <!-- AQI -->
+    <section id="screen-aqi" class="screen">
+      <h2 class="screen-title">Air quality</h2>
+      <div id="aqiContent"></div>
+    </section>
+
+    <!-- ASSISTANT -->
+    <section id="screen-assistant" class="screen">
+      <h2 class="screen-title">Ask Aura</h2>
+      <div id="chatLog"></div>
+      <div class="quick-q" id="quickQ"></div>
+    </section>
+
+    <div class="navbar glass">
+      <button class="nav-btn active" data-s="home" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></button>
+      <button class="nav-btn" data-s="details" onclick="go('details')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span>Details</span></button>
+      <button class="nav-btn" data-s="aqi" onclick="go('aqi')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13a4 4 0 004 4h9a3 3 0 000-6 5 5 0 00-9-2 4 4 0 00-4 4z"/></svg><span>AQI</span></button>
+      <button class="nav-btn" data-s="favorites" onclick="go('favorites')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg><span>Cities</span></button>
+      <button class="nav-btn" data-s="assistant" onclick="go('assistant')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a5 5 0 015 5c0 2-1 3-2 4l-1 2H10l-1-2c-1-1-2-2-2-4a5 5 0 015-5z"/><path d="M9 17h6M10 20h4"/></svg><span>Aura AI</span></button>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
